@@ -1,0 +1,396 @@
+:root {
+  --navy-900: #0B1630;
+  --navy-700: #1B2A4A;
+  --blue-600: #2563EB;
+  --blue-50: #EFF6FF;
+  --ink-900: #0F172A;
+  --ink-500: #64748B;
+  --line: #E2E8F0;
+  --canvas: #FFFFFF;
+  --surface: #F8FAFC;
+  --risk-high: #DC2626;
+  --risk-med: #D97706;
+  --risk-low: #16A34A;
+}
+
+/* Global responsive viewport container: expand smoothly when sidebar toggles and clear top/bottom bars */
+html,
+body,
+[data-testid="stAppViewContainer"] {
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+[data-testid="stMain"],
+section.main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow-x: hidden;
+}
+
+/* Hide Streamlit built-in Deploy action from top bar/menu across all sidebar states */
+[data-testid="stAppDeployButton"],
+.stAppDeployButton {
+  display: none !important;
+}
+
+/* Keep generous top clearance below Streamlit's fixed top toolbar and safe bottom padding */
+[data-testid="stMainBlockContainer"],
+.stMainBlockContainer,
+section.main .block-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-top: clamp(3.5rem, 4.5vw, 4.5rem) !important;
+  padding-left: clamp(1rem, 2.2vw, 2rem) !important;
+  padding-right: clamp(1rem, 2.2vw, 2rem) !important;
+  padding-bottom: 4.5rem !important;
+  box-sizing: border-box;
+  transition: padding 0.2s ease, max-width 0.2s ease;
+}
+
+/* Consistent vertical rhythm across all blocks and responsive columns */
+[data-testid="stVerticalBlock"] {
+  gap: 1rem !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+[data-testid="stHorizontalBlock"] {
+  gap: 1rem !important;
+  align-items: stretch !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+[data-testid="stColumn"] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Responsive dataframes and plotly charts: allow labels/tooltips without clipping */
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stPlotlyChart"],
+div[data-testid="stPlotlyChart"] > div,
+.js-plotly-plot,
+.plot-container,
+.plot-container .svg-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+[data-testid="stPlotlyChart"] {
+  margin-bottom: 0.5rem;
+}
+
+/* Sidebar sizing: apply fixed width only while expanded so collapsed sidebar releases 100% width */
+[data-testid="stSidebar"][aria-expanded="true"] {
+  min-width: 248px;
+  max-width: 264px;
+  width: 248px;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] {
+  min-width: 0 !important;
+  max-width: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+}
+
+[data-testid="stSidebarNav"] a {
+  line-height: 1.4 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  white-space: normal !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background-color: var(--navy-700);
+  border-left: 3px solid var(--blue-600);
+  border-radius: 0 6px 6px 0;
+  font-weight: 600;
+}
+
+.sidebar-brand {
+  padding: 8px 12px 16px 12px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.14);
+  margin-bottom: 12px;
+}
+
+.sidebar-brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.sidebar-brand-sub {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Clean page header with proper vertical breathing room */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 4px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-title {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  color: var(--ink-900);
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.page-desc {
+  font-size: 14px;
+  color: var(--ink-500);
+  margin: 6px 0 0 0;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* KPI Cards: natural flex column layout prevents top/bottom internal overlap */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--canvas);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  min-height: 112px;
+  height: auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 4px;
+}
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-500);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.kpi-value {
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 700;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.kpi-note {
+  font-size: 12px;
+  color: var(--ink-500);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.kpi.placeholder {
+  border-style: dashed;
+  box-shadow: none;
+  background: var(--surface);
+}
+
+.kpi.placeholder .kpi-value {
+  color: #94A3B8;
+}
+
+/* State & Risk Badges */
+.state-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-500);
+  background: var(--surface);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.state-badge.live {
+  color: var(--blue-600);
+  background: var(--blue-50);
+  border-color: #BFDBFE;
+}
+
+.state-badge.estimate {
+  color: #92400E;
+  background: #FEF3C7;
+  border-color: #FDE68A;
+}
+
+.risk-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.risk-badge.high {
+  color: #991B1B;
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+}
+
+.risk-badge.medium {
+  color: #92400E;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+}
+
+.risk-badge.low {
+  color: #166534;
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+}
+
+.risk-badge.unscored {
+  color: var(--ink-500);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* Keyed chart cards: prevent clipped labels and keep bottom footer separated */
+[class*="st-key-chart_"] {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--canvas);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: visible;
+  margin-bottom: 8px;
+}
+
+[class*="st-key-chart_"] .stPlotlyChart {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin: 0;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: var(--ink-500);
+  margin: 4px 0 14px 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.chart-footer {
+  font-size: 12px;
+  color: var(--ink-500);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* Prevent section headings and Streamlit captions from colliding vertically */
+h1, h2, h3, .stMarkdown p {
+  line-height: 1.4;
+}
+
+[data-testid="stCaptionContainer"] {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+/* Tablet and compact laptop reflow */
+@media (max-width: 1180px) {
+  [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 240px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+
+  [class*="st-key-chart_"] {
+    padding: 12px;
+  }
+}
+
+/* Empty state */
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--surface);
+  text-align: center;
+  margin: 12px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.empty-state-reason {
+  font-size: 14px;
+  color: var(--ink-500);
+  line-height: 1.5;
+}

@@ -1,0 +1,76 @@
+{
+  "run_tag": "seg_20261212_131409",
+  "k": 2,
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "addon_count",
+    "contract_months",
+    "is_auto_pay",
+    "InternetService",
+    "PaymentMethod"
+  ],
+  "excluded_from_clustering": [
+    "customerID",
+    "Churn",
+    "gender",
+    "SeniorCitizen",
+    "probability"
+  ],
+  "silhouette": 0.3059,
+  "inertia": 34890.47,
+  "pca_variance_ratio": [
+    0.454,
+    0.2311
+  ],
+  "k_evaluation": [
+    {
+      "k": 2,
+      "inertia": 34890.47,
+      "silhouette": 0.3059,
+      "stability_ari": 0.9997
+    },
+    {
+      "k": 3,
+      "inertia": 27571.5,
+      "silhouette": 0.2859,
+      "stability_ari": 0.9991
+    },
+    {
+      "k": 4,
+      "inertia": 23811.57,
+      "silhouette": 0.2758,
+      "stability_ari": 0.8803
+    },
+    {
+      "k": 5,
+      "inertia": 20564.48,
+      "silhouette": 0.2828,
+      "stability_ari": 0.9849
+    },
+    {
+      "k": 6,
+      "inertia": 18135.07,
+      "silhouette": 0.2857,
+      "stability_ari": 0.9986
+    },
+    {
+      "k": 7,
+      "inertia": 16626.63,
+      "silhouette": 0.2936,
+      "stability_ari": 0.8703
+    },
+    {
+      "k": 8,
+      "inertia": 15341.81,
+      "silhouette": 0.2946,
+      "stability_ari": 0.9485
+    }
+  ],
+  "selection_reason": "Selected k=2 based on multi-metric evaluation across k=2..8: silhouette=0.3059, multi-seed stability ARI=0.9997, and inertia=34,890.47.",
+  "random_seed": 42,
+  "artifact_path": "artifacts/segments/seg_20261212_131409/segmentation_pipeline.joblib",
+  "artifact_sha256": "b4d43bf62b144f98e7f9634fad95709431ae200190efde76547f972675802d67",
+  "created_at": "2026-12-12T13:14:09.589900+00:00"
+}

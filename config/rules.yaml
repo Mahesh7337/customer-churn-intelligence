@@ -1,0 +1,105 @@
+# Seed retention rules (loaded into retention_rules table; no eval used)
+rules:
+  - code: R01
+    name: Month-to-month contract upgrade
+    conditions:
+      - field: contract
+        op: eq
+        value: Month-to-month
+    driver: contract
+    risk_bands: ["medium", "high"]
+    action: Offer a 1-year plan with a loyalty benefit
+    channel: Call
+    priority: 1
+    estimated_cost: null
+    enabled: true
+
+  - code: R02
+    name: Early tenure onboarding
+    conditions:
+      - field: tenure
+        op: lte
+        value: 12
+    driver: tenure
+    risk_bands: ["medium", "high"]
+    action: Onboarding check-in
+    channel: Call
+    priority: 2
+    estimated_cost: null
+    enabled: true
+
+  - code: R03
+    name: Missing tech support add-on
+    conditions:
+      - field: internet_service
+        op: in
+        value: ["DSL", "Fiber optic"]
+      - field: tech_support
+        op: eq
+        value: "No"
+    driver: tech_support
+    risk_bands: ["medium", "high"]
+    action: Trial tech support
+    channel: Email
+    priority: 3
+    estimated_cost: null
+    enabled: true
+
+  - code: R04
+    name: Missing online security add-on
+    conditions:
+      - field: internet_service
+        op: in
+        value: ["DSL", "Fiber optic"]
+      - field: online_security
+        op: eq
+        value: "No"
+    driver: online_security
+    risk_bands: ["medium", "high"]
+    action: Offer security add-on trial
+    channel: Email
+    priority: 4
+    estimated_cost: null
+    enabled: true
+
+  - code: R05
+    name: Electronic check autopay nudge
+    conditions:
+      - field: payment_method
+        op: eq
+        value: Electronic check
+    driver: payment_method
+    risk_bands: ["medium", "high"]
+    action: Encourage automatic payment
+    channel: SMS
+    priority: 5
+    estimated_cost: null
+    enabled: true
+
+  - code: R06
+    name: Fiber optic service check
+    conditions:
+      - field: internet_service
+        op: eq
+        value: Fiber optic
+    driver: internet_service
+    risk_bands: ["medium", "high"]
+    action: Service quality follow-up
+    channel: Call
+    priority: 6
+    estimated_cost: null
+    enabled: true
+
+  - code: R07
+    name: High monthly charge review
+    conditions:
+      - field: monthly_charges_p75
+        op: eq
+        value: true
+    driver: monthly_charges
+    risk_bands: ["medium", "high"]
+    action: Plan and price review
+    channel: Call
+    priority: 7
+    estimated_cost: null
+    enabled: true

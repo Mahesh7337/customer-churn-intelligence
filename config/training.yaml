@@ -1,0 +1,37 @@
+# Training configuration: reproducibility, CV folds, calibration, and search spaces
+random_seed: 42
+test_size: 0.20
+cv_folds: 5
+scoring_metric: average_precision
+n_iter_search: 8
+calibration_method: sigmoid
+calibration_cv: 3
+
+models:
+  logistic_regression:
+    class_weight: balanced
+    max_iter: 1000
+    search_space:
+      C: [0.01, 0.1, 1.0, 10.0]
+      l1_ratio: [0.0]
+  random_forest:
+    class_weight: balanced
+    search_space:
+      n_estimators: [100, 200, 300]
+      max_depth: [6, 10, 16, null]
+      min_samples_leaf: [2, 5, 10]
+      max_features: ["sqrt", "log2", 0.5]
+  xgboost:
+    search_space:
+      n_estimators: [100, 200, 300]
+      max_depth: [3, 5, 7]
+      learning_rate: [0.03, 0.05, 0.1]
+      subsample: [0.7, 0.85, 1.0]
+      colsample_bytree: [0.7, 0.85, 1.0]
+  lightgbm:
+    class_weight: balanced
+    search_space:
+      n_estimators: [100, 200, 300]
+      num_leaves: [15, 31, 63]
+      learning_rate: [0.03, 0.05, 0.1]
+      min_child_samples: [10, 20, 40]

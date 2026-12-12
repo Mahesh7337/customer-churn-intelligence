@@ -1,0 +1,40 @@
+{
+  "version": "v20261212_123736_logistic_regression",
+  "name": "Logistic Regression",
+  "algorithm": "logistic_regression",
+  "artifact_path": "artifacts/v20261212_123736_logistic_regression/pipeline.joblib",
+  "artifact_sha256": "aad5f6b22e9b4181ef7e0de2f0e4b7010578a1b41546fba61d33e0869ab89fba",
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "params": {
+    "l1_ratio": 0.0,
+    "C": 1.0
+  },
+  "threshold": 0.32,
+  "output_space": "probability",
+  "calibration_method": "sigmoid",
+  "feature_columns": [
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "excluded_from_model": [
+    "customerID",
+    "gender",
+    "SeniorCitizen"
+  ],
+  "created_at": "2026-12-12T12:39:10.046976+00:00"
+}

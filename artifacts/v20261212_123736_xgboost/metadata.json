@@ -1,0 +1,43 @@
+{
+  "version": "v20261212_123736_xgboost",
+  "name": "XGBoost",
+  "algorithm": "xgboost",
+  "artifact_path": "artifacts/v20261212_123736_xgboost/pipeline.joblib",
+  "artifact_sha256": "8020c16fad31b48bed93e317facb2a2a1deda6b03a768243df9a8e09937d944e",
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "params": {
+    "subsample": 0.7,
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.7
+  },
+  "threshold": 0.35,
+  "output_space": "probability",
+  "calibration_method": "sigmoid",
+  "feature_columns": [
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "excluded_from_model": [
+    "customerID",
+    "gender",
+    "SeniorCitizen"
+  ],
+  "created_at": "2026-12-12T12:39:10.261206+00:00"
+}

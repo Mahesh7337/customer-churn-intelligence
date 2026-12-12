@@ -1,0 +1,25 @@
+# Pinned dependencies (Python 3.12)
+
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.10
+pyyaml==6.0.4
+python-dotenv==1.2.4
+httpx==0.29.0
+python-multipart==0.0.34
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+pytest==9.2.0
+ruff==0.17.7

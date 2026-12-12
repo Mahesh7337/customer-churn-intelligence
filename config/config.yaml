@@ -1,0 +1,14 @@
+# Application defaults: risk cut-offs, currency label, and monitoring settings
+risk_bands:
+  medium_cutoff: 0.30
+  high_cutoff: 0.60
+
+display:
+  currency_symbol: "$"
+  currency_code: "USD"
+
+monitoring:
+  window_days: 30
+  min_sample_size: 100
+  psi_stable_max: 0.10
+  psi_watch_max: 0.25

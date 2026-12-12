@@ -1,0 +1,94 @@
+# Schema, feature roles, exclusions, and allowed categorical values for IBM Telco Customer Churn
+
+id_column: customerID
+target_column: Churn
+target_mapping:
+  "Yes": 1
+  "No": 0
+
+# Excluded from model training/prediction by default; retained for fairness/group checks
+excluded_features:
+  - customerID
+  - gender
+  - SeniorCitizen
+
+# Post-outcome fields if an extended IBM Telco dataset is ever supplied
+post_outcome_exclusions:
+  - Churn Label
+  - Churn Value
+  - Churn Score
+  - Churn Reason
+  - CLTV
+  - Customer Status
+
+group_check_columns:
+  - gender
+  - SeniorCitizen
+
+numeric_features:
+  - tenure
+  - MonthlyCharges
+  - TotalCharges
+
+engineered_numeric_features:
+  - addon_count
+  - avg_monthly_spend
+  - charges_per_service
+  - contract_months
+  - has_internet
+  - has_phone
+  - is_month_to_month
+  - is_auto_pay
+  - is_electronic_check
+  - is_paperless
+  - has_partner_or_dependents
+
+engineered_categorical_features:
+  - tenure_group
+
+categorical_features:
+  - Partner
+  - Dependents
+  - PhoneService
+  - MultipleLines
+  - InternetService
+  - OnlineSecurity
+  - OnlineBackup
+  - DeviceProtection
+  - TechSupport
+  - StreamingTV
+  - StreamingMovies
+  - Contract
+  - PaperlessBilling
+  - PaymentMethod
+
+addon_columns:
+  - OnlineSecurity
+  - OnlineBackup
+  - DeviceProtection
+  - TechSupport
+  - StreamingTV
+  - StreamingMovies
+
+allowed_values:
+  gender: ["Female", "Male"]
+  SeniorCitizen: [0, 1]
+  Partner: ["Yes", "No"]
+  Dependents: ["Yes", "No"]
+  PhoneService: ["Yes", "No"]
+  MultipleLines: ["Yes", "No", "No phone service"]
+  InternetService: ["DSL", "Fiber optic", "No"]
+  OnlineSecurity: ["Yes", "No", "No internet service"]
+  OnlineBackup: ["Yes", "No", "No internet service"]
+  DeviceProtection: ["Yes", "No", "No internet service"]
+  TechSupport: ["Yes", "No", "No internet service"]
+  StreamingTV: ["Yes", "No", "No internet service"]
+  StreamingMovies: ["Yes", "No", "No internet service"]
+  Contract: ["Month-to-month", "One year", "Two year"]
+  PaperlessBilling: ["Yes", "No"]
+  PaymentMethod:
+    - "Electronic check"
+    - "Mailed check"
+    - "Bank transfer (automatic)"
+    - "Credit card (automatic)"
+  Churn: ["Yes", "No"]

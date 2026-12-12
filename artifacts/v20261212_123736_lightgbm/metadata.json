@@ -1,0 +1,42 @@
+{
+  "version": "v20261212_123736_lightgbm",
+  "name": "LightGBM",
+  "algorithm": "lightgbm",
+  "artifact_path": "artifacts/v20261212_123736_lightgbm/pipeline.joblib",
+  "artifact_sha256": "71c8a1f7d56279aaaca458acd929e0092fd1176220e90f4193cd606bfef98187",
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "params": {
+    "num_leaves": 31,
+    "n_estimators": 100,
+    "min_child_samples": 20,
+    "learning_rate": 0.03
+  },
+  "threshold": 0.31,
+  "output_space": "probability",
+  "calibration_method": "sigmoid",
+  "feature_columns": [
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "excluded_from_model": [
+    "customerID",
+    "gender",
+    "SeniorCitizen"
+  ],
+  "created_at": "2026-12-12T12:39:10.280087+00:00"
+}

@@ -1,0 +1,57 @@
+# Environments and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+env/
+
+# Local databases and logs
+*.db
+*.sqlite*
+*.log
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Private, uploaded, interim, and duplicate datasets
+# (Keep only the public IBM Telco reference CSV if included; exclude private uploads)
+/WA_Fn-UseC_-Telco-Customer-Churn.csv
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+data/private/
+data/uploads/
+data/interim/
+data/processed/
+
+# Keep current production model and active segmentation artifacts; ignore stale runs
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/v20261212_123736_lightgbm/
+!artifacts/v20261212_123736_logistic_regression/
+!artifacts/v20261212_123736_random_forest/
+!artifacts/v20261212_123736_xgboost/
+!artifacts/segments/
+artifacts/segments/*
+!artifacts/segments/seg_20261212_131409/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
