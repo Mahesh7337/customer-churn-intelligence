@@ -1,163 +1,340 @@
----
-title: Customer Churn Intelligence
-emoji: 📊
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Customer Churn Prediction & Retention Intelligence Platform
 
-End-to-end churn prediction, explainable AI (SHAP), behavioural segmentation (K-Means), rule-based retention recommendations, prediction audit history, and model drift monitoring built with **FastAPI**, **Streamlit**, **PostgreSQL / SQLite**, and **scikit-learn / XGBoost / LightGBM**.
+An end-to-end Machine Learning application that predicts customer churn, explains prediction results, segments customers, and provides data-driven retention recommendations through an interactive dashboard.
 
----
+## Project Overview
+
+Customer churn is a major challenge for businesses because losing existing customers can affect revenue and long-term growth.
+
+The **Customer Churn Prediction & Retention Intelligence Platform** uses machine learning and predictive analytics to identify customers who are likely to leave a service. It helps users understand churn risk, explore customer behaviour, and identify possible retention actions.
+
+The platform combines machine learning, explainable AI, customer segmentation, and interactive data visualization in one application.
 
 ## Key Features
 
-- **Data Ingestion & Quality Audit (`ml/data.py`, `backend/scripts/ingest.py`):** CSV schema & type validation, `TotalCharges` cleaning, duplicate customer ID detection, idempotent SQLAlchemy upserts, and PostgreSQL / SQLite portability via Alembic (`0001_initial_schema`).
-- **Exploratory Data Analysis & Preprocessing (`ml/eda.py`, `ml/features.py`, `ml/preprocess.py`):** Leak-free feature engineering (`tenure_group`, `avg_monthly_spend`, `addon_count`, `charges_per_service`, `contract_months`), interactive EDA charts, correlation analysis, and SHA-256 cached EDA endpoints.
-- **ML Training, Calibration & Serving (`ml/train.py`, `ml/evaluate.py`, `ml/predict.py`):** Stratified 80/20 split, 5-fold CV + `RandomizedSearchCV` across Logistic Regression, Random Forest, XGBoost, and LightGBM, sigmoid calibration (`CalibratedClassifierCV`), explicit `classes_` resolution, and SHA-256 artifact verification for single and batch CSV predictions.
-- **SHAP Explainability (`ml/explain.py`):** `LinearExplainer` / `TreeExplainer` over pre-calibration pipelines, grouping one-hot features to human-readable drivers, global beeswarm/importance/dependence artifacts, and cached per-prediction local waterfall explanations.
-- **Customer Segmentation (`ml/segment.py`):** Reproducible K-Means (`random_seed=42`) evaluating `k=2..8` (Elbow inertia, Silhouette score, multi-seed ARI stability) with `customerID`, `Churn`, demographics, and model probabilities strictly excluded; 2D PCA scatter, cluster profiling, and Value × Risk matrix.
-- **Retention Recommendation Engine (`ml/recommend.py`):** Safe declarative rule evaluation (`config/rules.yaml`, `R01–R07`, no `eval`), configurable `Low` / `Medium` / `High` probability thresholds, cluster & SHAP driver alignment, priority ranking (`probability × monthly_charges`), workflow state transitions, and advisory disclaimers.
-- **Prediction History & Model Monitoring (`ml/monitor.py`):** Immutable prediction audit log with SQL filtering/pagination/detail snapshots (`pred.input`), filtered CSV export with formula sanitization, saved CV/OOF/Test benchmarks, dataset/batch quality tracking, Population Stability Index (PSI) drift checks against `baseline_stats.json`, and factual system alerts.
+### 1. Customer Churn Prediction
+- Predicts whether a customer is likely to churn.
+- Calculates individual churn probability.
+- Classifies customers into Low, Medium, and High risk categories.
+- Uses a trained machine learning pipeline.
 
----
+### 2. Exploratory Data Analysis
+- Analyses customer demographics and service usage.
+- Studies contract types, payment methods, tenure, and charges.
+- Visualizes churn distribution and customer patterns.
+- Provides interactive charts and insights.
+
+### 3. Model Performance Evaluation
+- Evaluates machine learning models.
+- Displays Accuracy, Precision, Recall, F1-score, ROC-AUC, and PR-AUC when available.
+- Includes confusion matrix and classification reports.
+- Supports model comparison.
+
+### 4. SHAP Explainability
+- Explains why a customer receives a particular churn prediction.
+- Identifies important features influencing predictions.
+- Provides global and individual customer explanations.
+- Helps make machine learning predictions more understandable.
+
+### 5. Customer Segmentation
+- Applies K-Means clustering.
+- Groups customers based on their characteristics and service usage.
+- Analyses customer segment profiles.
+- Visualizes customer clusters.
+
+### 6. Retention Recommendation Engine
+- Provides rule-based retention recommendations.
+- Uses churn risk, customer characteristics, and service information.
+- Helps identify customers who may require additional attention.
+- Supports tracking recommendation status.
+
+### 7. Prediction History
+- Stores previous prediction records.
+- Displays historical churn probabilities and risk categories.
+- Supports filtering and reviewing prediction details.
+- Maintains the model version associated with predictions.
+
+### 8. Model Monitoring
+- Displays active model information.
+- Presents available model evaluation metrics.
+- Monitors prediction activity and risk distribution.
+- Provides data quality and model availability information.
 
 ## Technology Stack
 
-- **Backend & API:** Python 3.12, FastAPI `0.168.0`, Uvicorn, Pydantic v2 / `pydantic-settings`, SQLAlchemy `2.1.10`, Alembic `1.20.1`, Psycopg 3
-- **Machine Learning & Explainability:** scikit-learn `1.10.0`, XGBoost `3.4.1`, LightGBM `4.7.0`, SHAP `0.54.1`, Pandas `3.1.2`, PyArrow `26.0.1`, Joblib
-- **Frontend:** Streamlit `1.68.0` (`toolbarMode = "viewer"`), Plotly `7.2.0`, pooled `httpx` client with `st.cache_data` / `st.cache_resource`
-- **Containerization & QA:** Docker Compose (PostgreSQL 17 Alpine, FastAPI, Streamlit), Pytest `9.2.0`, Ruff `0.17.7`
-
----
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn |
+| Advanced ML | XGBoost, LightGBM |
+| Explainable AI | SHAP |
+| Customer Segmentation | K-Means Clustering |
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| Database | SQLite, PostgreSQL |
+| ORM | SQLAlchemy |
+| Database Migrations | Alembic |
+| Testing | Pytest |
+| Code Quality | Ruff |
+| Deployment | Docker, Hugging Face Spaces |
+| Version Control | Git, GitHub |
 
 ## Project Architecture
 
 ```text
-├── config/                    # features.yaml, training.yaml, rules.yaml, config.yaml
-├── ml/                        # data, features, preprocess, eda, models, evaluate, train, predict, explain, segment, recommend, monitor
+Customer-Churn-Intelligence/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── artifacts/
+│   └── Trained model and ML artifacts
+│
+├── config/
+│   └── Configuration files
+│
+├── ml/
+│   └── Machine learning components
+│
 ├── backend/
-│   ├── alembic/               # DB migrations (0001_initial_schema)
 │   ├── app/
-│   │   ├── api/v1/            # health, datasets, dashboard, customers, models, predictions, explain, segments, recommendations, monitoring
-│   │   ├── core/              # Settings, constant-time X-API-Key auth, security headers, logging, error envelopes
-│   │   ├── db/                # SQLAlchemy ORM models and session factory
-│   │   ├── repositories/      # Parameterized ORM queries
-│   │   ├── schemas/           # Strict Pydantic request/response schemas
-│   │   └── services/          # Business logic and pipeline/artifact caches
-│   ├── scripts/               # ingest.py, score_all.py
-│   └── Dockerfile
+│   │   └── FastAPI application
+│   ├── alembic/
+│   └── scripts/
+│
 ├── frontend/
-│   ├── assets/styles.css      # Navy/white/blue responsive theme
-│   ├── charts/                # Responsive Plotly theme & chart builders
-│   ├── components/            # KPI cards, chart cards, CSV sanitizer, headers, empty states
-│   ├── views/                 # 11 analyst views (Overview .. Settings)
-│   └── Dockerfile
-├── .streamlit/config.toml     # Shared theme & viewer toolbarMode (hides Deploy button)
-├── docker-compose.yml         # PostgreSQL 17 + API + Streamlit production stack
-└── tests/                     # Unit, API, model, integration, and frontend AppTest suites
+│   ├── app.py
+│   ├── components/
+│   ├── views/
+│   ├── charts/
+│   └── assets/
+│
+├── tests/
+│
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── README.md
+└── .gitignore
 ```
 
----
+*Note: The structure above represents the project's main components. Refer to the actual repository for the complete file structure.*
 
-## Dataset & Model Results (IBM Telco Customer Churn)
+## Dataset
 
-- **Dataset:** `data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv` (`7,043` rows · `5,174` retained / `1,869` churned · `26.54%` churn rate · avg monthly charges `$64.76`). *Note: Static cross-sectional snapshot with no forward time horizon; outputs describe statistical risk patterns, not causal proof.*
+**Dataset:** IBM Telco Customer Churn Dataset
 
-| Model | CV PR-AUC (mean ± std) | CV Recall | Test PR-AUC | Test ROC-AUC | Test Recall | Test Precision | Test F1 | Test Accuracy | Test Brier | Threshold | Train Time |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Logistic Regression** *(Selected)* | **0.6527 ± 0.0350** | **0.8007** | 0.6632 | 0.8432 | 0.7326 | 0.5352 | 0.6185 | 0.7601 | 0.1368 | 0.32 | **3.91s** |
-| Random Forest | 0.6573 ± 0.0413 | 0.7759 | 0.6598 | 0.8438 | 0.7299 | 0.5538 | 0.6298 | 0.7722 | 0.1366 | 0.32 | 28.65s |
-| XGBoost | 0.6577 ± 0.0392 | 0.7933 | 0.6651 | 0.8466 | 0.7032 | 0.5632 | 0.6254 | 0.7764 | 0.1354 | 0.35 | 48.43s |
-| LightGBM | 0.6518 ± 0.0353 | 0.7766 | 0.6639 | 0.8467 | 0.7513 | 0.5352 | 0.6251 | 0.7608 | 0.1359 | 0.31 | 9.99s |
-| Majority Baseline | 0.2654 | 0.0000 | 0.2654 | 0.5000 | 0.0000 | 0.0000 | 0.0000 | 0.7346 | — | 0.50 | — |
+**Source:** [Kaggle - Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
 
-- **Segmentation (`7,043` customers):** `k = 2` (`silhouette = 0.3059`, multi-seed ARI `0.9997`) — Cluster 1 (`2,375` customers, `33.72%`, avg tenure `56.22` mo, avg monthly `$88.88`, observed churn `14.74%`) and Cluster 2 (`4,668` customers, `66.28%`, avg tenure `20.24` mo, avg monthly `$52.49`, observed churn `32.54%`).
-- **Retention Queue (`5,174` active non-churned subscribers):** `1,277` Medium/High risk queued (`264` High Risk, `1,013` Medium Risk), `3,897` Low Risk skipped by default, `3,813` advisory actions across `$95,921.20` monthly revenue in scope.
+The dataset contains customer information related to telecommunications services, account details, billing, and churn status.
 
----
+Important features include:
 
-## Local Installation & Windows Setup
+- CustomerID
+- Gender
+- SeniorCitizen
+- Partner
+- Dependents
+- Tenure
+- PhoneService
+- InternetService
+- Contract
+- PaymentMethod
+- MonthlyCharges
+- TotalCharges
+- Churn
 
-1. **Create and activate a virtual environment (Windows PowerShell):**
-   ```powershell
-   cd "c:\Users\Mahesh\OneDrive\Documents\Sem 3\Customer Churn Intelligence"
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-2. **Configure environment variables:**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-   Edit `.env`: for local SQLite development set `DATABASE_URL=sqlite:///./churn_dev.db`; for PostgreSQL or `ENVIRONMENT=Production`, generate distinct 32+ character `API_KEY` and `ADMIN_API_KEY` values:
-   ```powershell
-   python -c "import secrets; print(secrets.token_urlsafe(32))"
-   ```
-3. **Initialize database, ingest CSV, train models, and store baseline scores:**
-   ```powershell
-   alembic -c backend/alembic.ini upgrade head
-   python backend/scripts/ingest.py
-   python -m ml.train
-   python backend/scripts/score_all.py
-   ```
-4. **Run FastAPI backend & Streamlit frontend:**
-   ```powershell
-   # Terminal 1: FastAPI API
-   uvicorn backend.app.main:app --reload --port 8000
+The target variable is `Churn`, which indicates whether a customer has left the service.
 
-   # Terminal 2: Streamlit UI
-   streamlit run frontend/app.py --server.port 8501
-   ```
-   - **Streamlit UI:** `http://localhost:8501`
-   - **API Documentation (Swagger UI, enabled in `Development`):** `http://localhost:8000/docs` *(disabled automatically when `ENVIRONMENT=Production` unless `ENABLE_API_DOCS=true`)*
+## Machine Learning Workflow
 
----
+The project follows an end-to-end machine learning workflow:
 
-## Production Docker & Hugging Face Spaces Setup
+1. Data collection and ingestion.
+2. Data cleaning and preprocessing.
+3. Exploratory Data Analysis.
+4. Feature engineering.
+5. Train-test splitting and model training.
+6. Model evaluation and comparison.
+7. Churn probability prediction.
+8. SHAP-based model explanation.
+9. Customer segmentation using K-Means.
+10. Retention recommendation generation.
+11. Prediction storage and monitoring.
 
-### Option A: Single-Container Hugging Face Spaces (`sdk: docker`, port `7860`)
+## Installation and Setup
 
-The root `Dockerfile`, `deploy/nginx/nginx.conf`, `deploy/start-hf.sh`, and `backend/scripts/bootstrap.py` run **Nginx** (port `7860`), **FastAPI** (`127.0.0.1:8000`), and **Streamlit** (`127.0.0.1:8501`) inside one container backed by an **external PostgreSQL database** (e.g., Supabase, Neon, RDS, or Render Postgres):
+### Prerequisites
 
-- Nginx proxies `/api/*` to FastAPI and `/` + `/_stcore/stream` (WebSockets) to Streamlit on port `7860`.
-- Streamlit communicates internally with FastAPI via `API_BASE_URL=http://127.0.0.1:8000/api/v1`.
-- On startup, `deploy/start-hf.sh` enforces non-SQLite external `DATABASE_URL` (when `REQUIRE_EXTERNAL_DB=true`), runs `alembic -c backend/alembic.ini upgrade head`, and runs `python -m backend.scripts.bootstrap` to idempotently ingest data, verify/register trained model SHA-256 checksums, seed baseline scores, register segmentation, and initialize retention rules/actions only if the tables are empty.
+Install the following:
 
-**Required Hugging Face Space Secrets / Variables:**
+- Python 3.12
+- Git
+- Visual Studio Code
+- Required Python packages
 
-- `DATABASE_URL` (Secret): `postgresql+psycopg://<user>:<password>@<host>:5432/<dbname>?sslmode=require` (standard `postgres://` and `postgresql://` URIs are automatically normalized to `postgresql+psycopg://`)
-- `API_KEY` (Secret): `>= 16`-character non-placeholder key (distinct from `ADMIN_API_KEY`)
-- `ADMIN_API_KEY` (Secret): `>= 16`-character non-placeholder admin key
-- `ENVIRONMENT` (Variable): `Production`
-- `CORS_ORIGINS` (Variable): `https://<your-space>.hf.space`
-- `REQUIRE_EXTERNAL_DB` (Variable, default `true` in `Dockerfile`): prevents ephemeral local SQLite use
+### 1. Clone the Repository
 
-### Option B: Multi-Container Docker Compose (`postgres:17-alpine` + API + UI)
+```bash
+git clone https://github.com/Mahesh7337/customer-churn-intelligence.git
+```
 
-1. Create `.env` from `.env.example` with `ENVIRONMENT=Production`, strong `POSTGRES_PASSWORD`, and distinct `API_KEY` / `ADMIN_API_KEY` (`>= 16` chars, non-placeholder), plus `DATABASE_URL=postgresql+psycopg://<POSTGRES_USER>:<POSTGRES_PASSWORD>@db:5432/<POSTGRES_DB>`.
-2. Start PostgreSQL 17, FastAPI (`backend/Dockerfile`), and Streamlit (`frontend/Dockerfile`):
-   ```powershell
-   docker compose up -d --build
-   ```
-3. Check service health:
-   ```powershell
-   docker compose ps
-   ```
-   The API binds to `127.0.0.1:8000`, runs `alembic upgrade head` automatically at startup, persists PostgreSQL state in the `pgdata` volume, mounts `./artifacts`, `./data`, and `./config` (read-only), and serves the Streamlit UI on port `8501`.
+### 2. Navigate to the Project Directory
 
----
+```bash
+cd customer-churn-intelligence
+```
 
-## Automated Testing & Linting
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\ruff.exe check .
-.\.venv\Scripts\pytest.exe -v
+.\.venv\Scripts\Activate.ps1
 ```
-#   c u s t o m e r - c h u r n - i n t e l l i g e n c e  
- #   c u s t o m e r - c h u r n - i n t e l l i g e n c e  
- 
+
+### 5. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 6. Configure Environment Variables
+
+Create a local `.env` file using the project's required configuration.
+
+Example placeholders:
+
+```env
+ENVIRONMENT=Development
+DATABASE_URL=sqlite:///./churn_dev.db
+API_KEY=your_local_api_key
+ADMIN_API_KEY=your_local_admin_key
+```
+
+Use secure, unique credentials. Never commit your actual `.env` file to GitHub.
+
+### 7. Start the Backend
+
+Open the first terminal:
+
+```bash
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 8. Start the Frontend
+
+Open a second terminal and activate the virtual environment.
+
+Run:
+
+```bash
+streamlit run frontend/app.py --server.port 8501
+```
+
+Dashboard URL:
+
+```text
+http://localhost:8501
+```
+
+## Docker Setup
+
+The project includes Docker configuration for containerized deployment.
+
+To build and start the configured services:
+
+```bash
+docker compose up --build
+```
+
+To stop the services:
+
+```bash
+docker compose down
+```
+
+Check the project's Docker Compose configuration for the actual service ports and environment requirements.
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+python -m pytest -q
+```
+
+Check code quality using Ruff:
+
+```bash
+python -m ruff check .
+```
+
+## Deployment
+
+The project is being prepared for deployment using Hugging Face Spaces with Docker.
+
+Planned deployment workflow:
+
+1. Maintain source code in GitHub.
+2. Configure a Docker-based Hugging Face Space.
+3. Synchronize the GitHub repository with the Space.
+4. Configure required environment variables and secrets.
+5. Connect persistent PostgreSQL storage.
+6. Deploy and verify the application.
+
+Deployment URL: **To be added after successful deployment.**
+
+GitHub Repository: [Customer Churn Intelligence](https://github.com/Mahesh7337/customer-churn-intelligence)
+
+## Important Considerations
+
+- Model predictions depend on the quality and representativeness of the training dataset.
+- The IBM Telco dataset is a static dataset and does not provide a real-time customer event stream.
+- Retention recommendations are rule-based suggestions, not proven causal interventions.
+- SHAP explanations describe model behaviour and do not establish causation.
+- Historical model metrics and predictions should be interpreted in the context of the model version used.
+
+## Future Enhancements
+
+- Real-time customer churn monitoring.
+- Automated model retraining.
+- Advanced data and prediction drift detection.
+- Additional machine learning models.
+- Improved customer-level retention strategies.
+- Integration with business CRM platforms.
+- Production monitoring and alerting.
+
+## Author
+
+**Mahesh Rawate**
+
+MSc Data Science Student
+
+GitHub: [Mahesh7337](https://github.com/Mahesh7337)
+
+---
+
+*Built as a Data Science and Machine Learning project to demonstrate predictive analytics, explainable AI, customer segmentation, and interactive business intelligence.*
